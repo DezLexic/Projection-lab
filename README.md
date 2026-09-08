@@ -16,7 +16,11 @@ time. This is an exploratory laboratory, not a claim to a new theory of everythi
 and smoothly biased spheres, an aligned point beam, and opposing point beams.
 It saves measurements, analytic comparisons, convergence checks, and figures.
 The [recorded calibration](results/01_null_sphere_mass/runs/20260908T064539_900881Z/summary.json)
-passes all declared checks. Experiments 02–06 remain stubs;
+passes all declared checks. **Experiment 03 measures angular information lost
+by reduction to total four-momentum**, comparing seven nonnegative distributions
+with matched rest or moving targets. Its [recorded run](results/03_angular_modes/runs/20260908T160634_655628Z/report.md)
+passes the moment, distance, angular-mode, and convergence checks.
+Experiments 02 and 04–06 remain stubs;
 phase, Clifford algebra, spinors, gravity, and neural networks are outside the
 implemented scope.
 
@@ -62,7 +66,7 @@ by `+v` has momentum `+gamma*m*v`.
 | --- | --- | --- |
 | [01 — Null Sphere Mass](experiments/01_null_sphere_mass/README.md) | Can directional sums reproduce invariant mass? | Implemented calibration: isotropic, aligned, opposing beams, and smooth anisotropy. |
 | [02 — Directional Boost](experiments/02_directional_boost/README.md) | How does the complete distribution transform? | Boost the underlying contributions and integrate; compare with the transformed four-vector. |
-| [03 — Angular Modes](experiments/03_angular_modes/README.md) | What survives beyond `A` and `B`? | Distinguish states with equal four-momentum using higher angular modes. |
+| [03 — Angular Modes](experiments/03_angular_modes/README.md) | What survives beyond `A` and `B`? | Implemented: distinct positive densities share four-momentum while retaining quadrupole structure. |
 | [04 — Phase Winding](experiments/04_phase_winding/README.md) | Can balanced states retain phase or circulation structure? | Specify the phase domain and topology without assuming spin. |
 | [05 — Clifford Holonomy](experiments/05_clifford_holonomy/README.md) | What does transformation order retain? | Compare with Lorentz/Clifford algebra and Wigner/Thomas rotation. |
 | [06 — Spinor Emergence](experiments/06_spinor_emergence/README.md) | Can justified ingredients yield spinor-like behavior? | Test `2*pi` / `4*pi` returns and audit whether the necessary structure was inserted. |
@@ -98,7 +102,19 @@ choose a destination; existing run artifacts are not overwritten. See the
 [experiment method and tolerances](experiments/01_null_sphere_mass/README.md)
 before interpreting results.
 
-Experiments 02–06 still print a scaffold notice, perform no calculations, and
+Run the independent angular-information experiment with:
+
+```sh
+python experiments/03_angular_modes/experiment.py
+```
+
+It uses the same four resolutions and saves JSON, four CSV tables, a report,
+and five figures in a new folder under `results/03_angular_modes/runs/`.
+The [experiment documentation](experiments/03_angular_modes/README.md) specifies
+the exact densities, analytic references, and predeclared tolerances. SciPy 1.15+
+is required for its spherical-harmonic API.
+
+Experiments 02 and 04–06 still print a scaffold notice, perform no calculations, and
 write no files. Shared interfaces needed only by those experiments remain
 explicit stubs.
 
@@ -141,7 +157,7 @@ randomness is used. Set tolerances before judging agreement and check numerical
 convergence before calling a discrepancy a physical failure. Avoid premature
 abstractions, optimization, deep class hierarchies, and AI architecture code.
 
-Experiment 01 saves a machine-readable summary and plots under its results
-directory. See the [results discipline](results/README.md) for provenance and
+Experiments 01 and 03 save machine-readable summaries and plots under their
+results directories. See the [results discipline](results/README.md) for provenance and
 interpretation requirements. No placeholder measurements or fabricated plots
 belong in those directories.

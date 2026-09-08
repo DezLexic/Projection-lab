@@ -1,114 +1,198 @@
 ## Assumption:
 
-**INTERPRETATION:** The complete nonnegative directional momentum density
-`rho(n_hat)` is worth retaining even when only its integrated quantities `A` and
-`B` determine the total four-momentum. Zero net momentum need not mean absence
-of underlying directional structure.
+**INTERPRETATION:** The complete nonnegative directional density can contain
+information lost when it is reduced to Q=(A,B). The experiment measures that
+loss without assigning a new physical observable to the retained information.
 
-Use density per unit solid angle with separate quadrature weights. Adopt
-`Q = (E/c, p_x, p_y, p_z) = (A, B)` and metric `(+---)`. Any harmonic basis must
-have its normalization, real or complex convention, and coordinate conventions
-documented before calculations are introduced.
+Use c=1, metric (+---), and A=integral rho dOmega, B=integral rho*n dOmega,
+M^2=A^2-|B|^2. Solid-angle weights and density samples remain separate.
 
 ## Prediction:
 
-It should be possible to construct distinct nonnegative distributions with the
-same `A` and `B`, and therefore the same mass and total momentum, but different
-`l >= 2` angular content. Angular observables should distinguish these states
-even though their four-momenta do not.
+Four rest-frame states and three states with a shared nonzero dipole can have
+identical continuum E, p, and M, while their full-density distances remain finite.
+The headline comparison is the isotropic sphere versus a strong quadrupole.
 
-The proposed comparison includes a balanced pair with `B = 0` and, if useful,
-a pair with the same nonzero `B`. No such pair has been calculated in this
-scaffold.
+Define q_z=(3*n_z^2-1)/2 and q_xy=n_x^2-n_y^2. The exact tested densities are:
+
+| State | Density | Group | Exact global minimum |
+| --- | --- | --- | ---: |
+| A | 1 | rest | 1 |
+| B | 1+0.8*q_z | rest | 0.6 |
+| C | 1+0.4*q_xy | rest | 0.6 |
+| D | 1+0.8*q_z+0.4*q_xy | rest | 0.2 |
+| E | 1+0.5*n_x | moving | 0.5 |
+| F | 1+0.5*n_x+0.8*q_z | moving | 0.1 |
+| G | 1+0.5*n_x+0.4*q_xy | moving | 167/320 |
+
+All are nonnegative on the entire sphere. For example,
+D=0.2+0.8*n_x^2+1.6*n_z^2, F=0.6+0.5*n_x+1.2*n_z^2,
+and G>=0.8*(n_x+5/16)^2+167/320. The last bound is attained at n_z=0.
 
 ## Standard result to compare against:
 
-**ESTABLISHED:** Spherical harmonics decompose scalar angular structure into a
-monopole (`l = 0`), dipole (`l = 1`), and higher modes (`l >= 2`). Orthogonality
-provides the comparison framework: integrating `rho` and `rho n_hat` probes the
-monopole and dipole content, while higher modes can carry information absent
-from those integrated quantities.
+**ESTABLISHED:** Spherical-harmonic orthogonality makes the monopole and dipole
+insensitive to these l=2 perturbations. The continuum targets are:
 
-The benchmark is angular decomposition and reconstruction, together with
-`(mc)^2 = A^2 - |B|^2`. Demonstrating this information loss identifies a known
-property of the representation; it does not by itself discover a new physical
-degree of freedom.
+| Group | A | B | M |
+| --- | --- | --- | --- |
+| A–D | 4*pi | (0,0,0) | 4*pi |
+| E–G | 4*pi | (2*pi/3,0,0) | (2*pi/3)*sqrt(35) |
 
-Reference for the future basis convention and comparison:
-[NIST DLMF, section 14.30: Spherical and Spheroidal Harmonics](https://dlmf.nist.gov/14.30).
+Use normalized complex harmonics with the Condon–Shortley convention,
+a_lm=integral rho*conjugate(Y_lm) dOmega and P_l=sum_m abs(a_lm)^2.
+For rho=1+d*n_x+alpha*q_z+beta*q_xy, the only nonzero analytic coefficients are:
+
+- a_00=sqrt(4*pi).
+- a_1,-1=d*sqrt(2*pi/3), a_1,1=-d*sqrt(2*pi/3).
+- a_2,0=alpha*sqrt(4*pi/5).
+- a_2,-2=a_2,2=beta*sqrt(8*pi/15).
+
+Consequently P0=4*pi, P1=(4*pi/3)*d^2, and
+P2=(4*pi/5)*alpha^2+(16*pi/15)*beta^2; all higher powers are zero analytically.
+All m values through l=6 are nevertheless measured and retained.
+
+For any compared pair with equal dipole, the independent distance benchmark is
+D_ij^2=(4*pi/5)*(delta alpha)^2+(16*pi/15)*(delta beta)^2.
+The exact continuum maximum difference is
+max(abs(delta beta-delta alpha/2), abs(-delta beta-delta alpha/2), abs(delta alpha)).
+Its sampled estimate is recorded separately.
+
+References: [NIST DLMF orthogonality](https://dlmf.nist.gov/14.30#E8) and
+[SciPy sph_harm_y conventions](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.sph_harm_y.html).
+Theta is colatitude from +z; phi is azimuth from +x toward +y.
 
 ## What result would falsify this version of the idea:
 
-A claimed equal-four-momentum example fails if its distributions differ in `A`
-or `B` beyond predeclared, converged tolerances, violate nonnegativity, or do not
-actually differ in their higher modes beyond numerical uncertainty. A proposed
-distinguishing observable fails if it is only a function of `A` and `B` and
-cannot distinguish the controlled pair.
+A construction fails if its supposed equal-moment states do not match the
+analytic targets after numerical convergence, have negligible density distances,
+or require hidden clipping or moment correction. A failed comparison is reported
+as an unresolved numerical discrepancy, not automatically a physical falsification.
 
-Before running, declare tolerances for matched moments, reconstruction errors,
-and mode differences. Failure of one construction or quadrature scheme is not
-a proof that the general mathematical possibility is absent; record precisely
-which proposed construction or observable failed.
+Acceptance targets fixed before the initial run:
+
+| Diagnostic at finest N | Target |
+| --- | --- |
+| A, B-vector, abs(B), M errors / (4*pi) | <=1e-5 |
+| M^2 error / (4*pi)^2 | <=1e-5 |
+| Each pair's Euclidean Q difference / (4*pi) | <=1e-5 |
+| Each pair's mass difference / (4*pi) | <=1e-5 |
+| Coefficient absolute error / sqrt(4*pi) | <=5e-5 |
+| Power absolute error / (4*pi) | <=1e-5 |
+| Relative L2 error against analytic distance | <=1e-5 |
+| Smallest pair L2 / sqrt(4*pi) | >=0.1 |
+| Normalized L2 / normalized Q difference | >=1000 |
+
+The largest normalized pair-Q residual and largest relative L2 error must each
+improve at least tenfold from the coarsest to the finest grid. Sampled maxima
+must not exceed their analytic upper bounds beyond 1e-12 roundoff; missing the
+continuous maximum is an expected sampling limitation, not a failed L2 test.
 
 ## Why this experiment matters
 
-This makes the project's claim that cancellation can conceal structure
-testable. It separates information already present in a scalar directional
-distribution from later additions such as phase or ordered transformations.
+It turns the statement "zero net result does not imply zero underlying structure"
+into numerical comparisons. It identifies the information discarded by a
+specific representation reduction. Experiment 02 boosts are not needed here.
 
 ## Method
 
-1. Choose and document a spherical-harmonic basis, angular cutoff, sphere
-   quadrature, and deterministic sampling policy.
-2. Plan controlled nonnegative distributions with matching monopole and dipole
-   moments and adjustable higher angular perturbations. Establish
-   nonnegativity over the intended sphere, not merely at a few plotted points.
-3. Integrate `A` and `B` independently of the harmonic analysis and compare the
-   resulting total four-momenta and invariants.
-4. Decompose each density into `l = 0`, `l = 1`, and `l >= 2` content and assess
-   reconstruction errors as resolution and angular cutoff change.
-5. Compare higher-mode coefficients and candidate angular observables. Separate
-   orientation-dependent differences from rotation-invariant summaries, using
-   rotated controls where needed.
+1. Reuse Experiment 01's unmodified midpoint-z Fibonacci sphere and 4*pi/N weights
+   at N=100,500,2000,10000. These deterministic grids are not antipodally paired.
+2. Evaluate each polynomial directly. Do not clip, rescale, normalize, fit away
+   monopole/dipole components, or overwrite calculated moments.
+3. Independently sum A and B, compute signed M^2 and M, and compare with the
+   continuum targets. Retain all component residuals.
+4. Measure all six pairs within A–D and all three pairs within E–G. Cross-group
+   comparisons do not test a shared four-momentum and are not included.
+5. Integrate all normalized harmonic coefficients through l=6, including orders
+   analytically known to vanish. Compare coefficients and powers independently.
+6. Retain convergence data, provenance, full-precision tables, and figures.
+
+The complex harmonic basis is only a decomposition of a real scalar density.
+It introduces no complex phase degree of freedom into the physical state.
 
 ## Measurements
 
-- `A`, the components of `B`, invariant mass, and equal-moment residuals.
-- Harmonic coefficients and angular power grouped by `l`.
-- Higher-mode differences and candidate observables such as a traceless second
-  angular moment, with their definitions recorded before use.
-- Reconstruction error, positivity checks, cutoff, and quadrature convergence.
-- Changes under rotations to identify which comparisons depend on orientation.
+Each state records A, all B components, abs(B), signed M^2, M, sampled and analytic
+positivity bounds, analytic references, coefficient values, powers, and errors.
+Each pair records L2 distance, sampled maximum difference, normalized weighted
+inner product, analytic distances, and differences in A, B, abs(B), M, and Q.
+
+Q difference uses a Euclidean component norm as a numerical diagnostic, not a
+Minkowski norm. L2 and Q errors are divided by their separate baseline scales
+sqrt(4*pi) and 4*pi before comparison. Relative error at a zero reference is null.
+An exactly zero pair-Q residual has an explicit flag rather than a JSON infinity.
+
+Mass handling preserves signed M^2. Only roundoff within
+64*float64_epsilon*max(A^2,abs(B)^2) can be treated as zero for the square root;
+such a decision is recorded. A larger negative value fails the check.
 
 ## Expected plots / outputs
 
-Planned output location:
+Run from the repository root after installing the project:
 
-```text
-results/03_angular_modes/
-    summary.json
-    figures/
+```powershell
+.\.venv\Scripts\python.exe experiments\03_angular_modes\experiment.py
+.\.venv\Scripts\python.exe -m pytest
 ```
 
-The future summary should record distribution definitions, basis conventions,
-sampling, tolerances, matched-moment residuals, harmonic measurements,
-distinguishing observables, and outcome classification. Planned figures show
-equal-`Q` distributions side by side, their angular mode spectra, and
-reconstruction or moment errors versus resolution. No results are created now.
+SciPy 1.15+ provides the required sph_harm_y API. The existing local environment
+already satisfies this requirement. CLI options are --samples, --l-max (default
+6; supported 2–12), and --output-dir. Existing output files are never overwritten.
+
+Each default run saves a new results/03_angular_modes/runs/<UTC run ID>/ directory:
+
+- summary.json: full measurements, errors, conventions, fixed thresholds, source
+  hashes, Git revision/dirty state, runtime versions, command, and outcome.
+- states.csv, pairs.csv, angular_power.csv, coefficients.csv: complete numeric tables.
+- report.md: compact finest-grid tables and interpretation.
+- figures/: two Mollweide map panels, an integrated-quantity comparison,
+  angular-mode power, and distance-versus-moment convergence.
+
+All seven density maps use the same 0–2.5 color scale. Maps evaluate the exact
+polynomials on a separate display grid; that grid does not replace the measured
+Fibonacci integrals. PNG files are supplied for every figure, with SVG versions
+for the three numerical comparisons.
+
+## Results
+
+The [final recorded run](../../results/03_angular_modes/runs/20260908T160634_655628Z/report.md)
+passes all twelve checks. It contains 28 state records, 36 pair comparisons,
+196 power measurements, and 1,372 complex coefficients.
+
+The largest normalized pair-Q difference fell from 2.55006e-4 at N=100 to
+7.43012e-7 at N=10,000: about 343 times smaller. The maximum relative L2 error
+fell to 2.5e-8. Full-state distances remain approximately 0.732233, 1.268265,
+or 1.464466 depending on the pair. The complete tables and figure links are in
+the report; no raw residual has been replaced by an analytic zero.
+
+## Interpretation
+
+**Yes, the experiment constructs substantially different directional states that
+are indistinguishable by E, p, and M within the declared integration tolerance.**
+Their continuum moments match exactly by construction; their numerical moments
+converge to those targets.
+
+The mapping rho -> Q is many-to-one. Higher angular modes carry information
+discarded by the total four-momentum. This is a known mathematical property of
+the representation, not evidence for spin, hidden variables, observable modes,
+a physical particle distribution, or incompleteness of relativity.
 
 ## Status
 
-**Not implemented / not run.** `experiment.py` contains only a documented status
-message; no distribution pairs or spectra have been generated.
+**Implemented and run: PASS.** Experiment 01 code and saved results are unchanged;
+the shared analysis module gained angular-analysis functions. Experiment 02 and
+Experiments 04–06 remain stubs.
 
 ## Notes
 
-- **ESTABLISHED:** Higher harmonic content can be invisible to the monopole and
-  dipole moments defining total four-momentum.
-- **INTERPRETATION:** Retaining the complete directional distribution preserves
-  structure erased by reduction to `A` and `B`.
-- **SPECULATIVE:** Any dynamical or physical significance of that retained
-  structure remains a separate question. This experiment assigns it neither
-  phase nor spin.
-- Analytic calibration cases can be specified independently of Experiments 01
-  and 02. Keep any future shared utilities small and explicit.
+- Finite sphere samples yield small nonzero moment residuals. Error reduction
+  need not be monotonic for every arbitrary N because these grids are not nested.
+- The largest measured l>=3 power at N=10,000 is about 5.81e-9. All these modes
+  are analytically zero for the tested polynomials, so this is quadrature leakage.
+- A sampled maximum is a lower bound on the continuous sphere maximum. For the
+  isotropic/quadrupole pair it is 0.799760 rather than 0.8 at N=10,000.
+- P_l itself discards m-resolved structure. The full coefficient table is retained
+  so agreement of total power is not mistaken for equality of distributions.
+- The initial successful run is also preserved. The final run includes the
+  corrected legend layout and an explicit pair-mass agreement check.

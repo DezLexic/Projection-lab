@@ -1,5 +1,10 @@
 # Results discipline
 
+Experiment 03's [angular-information report](03_angular_modes/runs/20260908T160634_655628Z/report.md)
+records a passing comparison of seven nonnegative distributions, with all
+state/pair measurements, harmonic coefficients, and powers in the same run folder.
+Its initial successful run is retained as well. Experiment 01's artifacts are unchanged.
+
 Experiment 01's [recorded calibration](01_null_sphere_mass/runs/20260908T064539_900881Z/summary.json)
 passes its declared analytic and convergence checks. Empty experiment output directories reserved using `.gitkeep` are not
 evidence that an experiment ran. Create summaries and figures only from actual

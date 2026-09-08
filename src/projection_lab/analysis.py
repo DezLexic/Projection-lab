@@ -174,3 +174,111 @@ def result_summary(*, experiment: str, parameters: dict, measurements: dict) -> 
     outcome labels. This helper will not invent measurements or write files.
     """
     raise NotImplementedError("Result summaries are not implemented.")
+
+
+def _sphere_density(
+    rho: NDArray[np.float64], weights: NDArray[np.float64]
+) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    """Validate a real, nonnegative density and its full-sphere quadrature."""
+    if np.iscomplexobj(rho) or np.iscomplexobj(weights):
+        raise ValueError("rho and weights must be real.")
+    rho = _samples(rho, "rho")
+    weights = _samples(weights, "weights")
+    if rho.shape != weights.shape:
+        raise ValueError("rho and weights must have matching shapes.")
+    if np.any(rho < 0.0) or np.any(weights < 0.0):
+        raise ValueError("rho and weights must be nonnegative.")
+    if not np.isclose(np.sum(weights), 4.0 * np.pi, atol=1e-12, rtol=0.0):
+        raise ValueError("Full-sphere solid-angle weights must sum to 4*pi within 1e-12.")
+    return rho, weights
+
+
+def spherical_harmonic_coefficients(
+    directions: NDArray[np.float64],
+    rho: NDArray[np.float64],
+    weights: NDArray[np.float64],
+    l_max: int = 6,
+) -> dict[tuple[int, int], complex]:
+    """Integrate rho*conjugate(Y_lm) for every 0 <= ell <= l_max.
+
+    Uses SciPy's orthonormal complex harmonics with Condon–Shortley phase and
+    arguments (ell, m, theta polar, phi azimuth). The returned dictionary includes
+    every m from -ell to ell. Densities and quadrature weights are not normalized
+    or clipped. Small forbidden-mode coefficients are retained as measured
+    quadrature error. The scalar l_max must be a nonnegative integer.
+
+    See https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.sph_harm_y.html
+    for the convention. The angular power is a mathematical diagnostic only.
+    """
+    from scipy.special import sph_harm_y
+
+    if isinstance(l_max, (bool, np.bool_)) or not isinstance(l_max, Integral) or l_max < 0:
+        raise ValueError("l_max must be a nonnegative integer.")
+    if np.iscomplexobj(directions):
+        raise ValueError("directions must be real.")
+    directions = _directions(directions)
+    rho, weights = _sphere_density(rho, weights)
+    if len(directions) != len(rho):
+        raise ValueError("directions, rho, and weights must have matching lengths.")
+    # atan2 avoids clipping a z coordinate marginally outside [-1, 1] because of
+    # the explicitly tolerated unit-length roundoff; no samples are modified.
+    theta = np.arctan2(np.hypot(directions[:, 0], directions[:, 1]), directions[:, 2])
+    phi = np.mod(np.arctan2(directions[:, 1], directions[:, 0]), 2.0 * np.pi)
+    contributions = rho * weights
+    return {
+        (ell, m): complex(np.sum(contributions * np.conjugate(sph_harm_y(ell, m, theta, phi))))
+        for ell in range(int(l_max) + 1)
+        for m in range(-ell, ell + 1)
+    }
+
+
+def angular_power(coefficients: dict[tuple[int, int], complex]) -> dict[int, float]:
+    """Return P_ell = sum_m |a_ell,m|^2, preserving all supplied mode power.
+
+    Sparse coefficient dictionaries are permitted; only supplied orders are
+    summed. Keys must be integer (ell, m) pairs with ell >= 0 and |m| <= ell,
+    and values must be finite scalars. An empty dictionary returns {}.
+    """
+    powers: dict[int, float] = {}
+    for key, coefficient in coefficients.items():
+        if not isinstance(key, tuple) or len(key) != 2:
+            raise ValueError("Coefficient keys must be (ell, m) pairs.")
+        ell, m = key
+        if any(isinstance(index, (bool, np.bool_)) or not isinstance(index, Integral)
+               for index in (ell, m)) or ell < 0 or abs(m) > ell:
+            raise ValueError("Mode indices must be integers with ell >= 0 and |m| <= ell.")
+        value = np.asarray(coefficient, dtype=np.complex128)
+        if value.ndim != 0 or not np.isfinite(value):
+            raise ValueError("Coefficients must be finite complex scalars.")
+        ell = int(ell)
+        powers[ell] = powers.get(ell, 0.0) + float(abs(complex(value)) ** 2)
+    return dict(sorted(powers.items()))
+
+
+def distribution_distance(
+    left: NDArray[np.float64],
+    right: NDArray[np.float64],
+    weights: NDArray[np.float64],
+) -> dict[str, float | None]:
+    """Compare two nonnegative densities sampled on the same spherical grid.
+
+    Return the weighted L2 distance, the maximum difference over sampled points,
+    and the normalized weighted inner product. The latter is None if either
+    density has zero weighted norm. The sampled maximum is not claimed to be
+    the continuum supremum. No density normalization or correlation clipping
+    is applied; quadrature weights must sum to 4*pi within 1e-12.
+    """
+    left, weights = _sphere_density(left, weights)
+    right, _ = _sphere_density(right, weights)
+    difference = left - right
+    left_norm = float(np.sqrt(np.sum(weights * left * left)))
+    right_norm = float(np.sqrt(np.sum(weights * right * right)))
+    inner_product = float(np.sum(weights * left * right))
+    return {
+        "l2_distance": float(np.sqrt(np.sum(weights * difference * difference))),
+        "sampled_max_difference": float(np.max(np.abs(difference))),
+        "normalized_inner_product": (
+            None if left_norm == 0.0 or right_norm == 0.0
+            else inner_product / (left_norm * right_norm)
+        ),
+    }
