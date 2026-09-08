@@ -1,28 +1,31 @@
 # Results discipline
 
-There are no experimental results yet. Empty experiment output directories are
-reserved using `.gitkeep`; these files are not evidence that an experiment ran.
-Create summaries and figures only from actual calculations.
+Experiment 01's [recorded calibration](01_null_sphere_mass/runs/20260908T064539_900881Z/summary.json)
+passes its declared analytic and convergence checks. Empty experiment output directories reserved using `.gitkeep` are not
+evidence that an experiment ran. Create summaries and figures only from actual
+calculations.
 
-The planned layout for each experiment is:
+The default Experiment 01 layout is:
 
 ```text
-results/01_null_sphere_mass/
-    summary.json       # created by a future implemented run
+results/01_null_sphere_mass/runs/<UTC run ID>/
+    summary.json       # provenance, measurements, comparisons, and outcome
+    measurements.csv   # tabular measurements from the same run
     figures/           # generated plots from the same run
 ```
 
-If multiple runs must be retained, use an explicit run subdirectory and record
-its identifier. Avoid silently overwriting the evidence behind an interpretation.
+Each default run receives a new directory and records its identifier. An explicit
+`--output-dir PATH` is also supported; existing run artifacts are rejected.
+Avoid silently overwriting the evidence behind an interpretation.
 Research outputs are not globally ignored by Git; retain relevant reviewed
 summaries and plots while keeping temporary artifacts local.
 
-## Planned machine-readable record
+## Machine-readable record
 
-Define the exact JSON schema with Experiment 01. It should contain:
+Experiment 01's JSON record contains:
 
 - Experiment ID, run ID/time, command, source revision and dirty-state indicator,
-  Python version, and relevant dependency versions.
+  source hashes, Python version, and relevant dependency versions.
 - Assumption under test, state representation, units, metric and boost
   conventions, all parameters, sampling/quadrature rule, resolution, and seed
   where randomness is used.
@@ -52,8 +55,12 @@ must be investigated before being called a physical falsification. Conversely,
 numerical agreement alone does not prove an identity. Preserve negative and
 inconclusive results with the same provenance as successful comparisons.
 
-## Planned figures
+## Figures
 
 Label axes, units, state parameters, and comparison curves. Link each figure to
 its summary and show error or resolution dependence where relevant. Visualization
 is evidence only when the underlying measured quantities and method are recorded.
+Experiment 01 saves mass and momentum versus anisotropy, error versus sample
+count, and opposing-beam mass as PNG and SVG, plus a 3D directional-density PNG.
+See its [method and output description](../experiments/01_null_sphere_mass/README.md)
+for the plotted comparisons and display subsampling.

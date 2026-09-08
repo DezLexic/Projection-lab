@@ -39,7 +39,9 @@ directional relationships / distribution
 
 The mass branch uses nonnegative directional null contributions and the standard
 Minkowski invariant. Its analytic equivalence is the supplied calibration result,
-with numerical verification still pending. It does not derive `rho` from
+with Experiment 01 implemented and its [recorded calibration](../results/01_null_sphere_mass/runs/20260908T064539_900881Z/summary.json)
+passing the declared analytic and convergence checks.
+It does not derive `rho` from
 progression. Higher angular structure is information discarded by reduction to
 the zeroth and first moments; its physical role remains a separate question.
 
@@ -61,7 +63,7 @@ spin in Experiment 06.
 
 Each experiment has its own falsification criterion and may end in a negative or
 equivalence result. The sequence is a research roadmap, not a claim that each
-step implies the next. Implementation starts with Experiment 01.
+step implies the next. Experiment 01 is implemented; later experiments remain stubs.
 
 ## Separate future branch: gravity
 

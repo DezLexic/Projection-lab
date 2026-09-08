@@ -58,8 +58,9 @@ Q = (A, B)
 
 **ESTABLISHED:** this is the invariant mass construction for a collection of
 directional null four-momenta. The analytic equivalence is the user-provided
-calibration result; this repository has not yet verified it numerically.
-Experiment 01 will test its numerical realization independently of later ideas.
+calibration result. Experiment 01 implements its numerical test independently
+of later ideas. The [recorded calibration](../results/01_null_sphere_mass/runs/20260908T064539_900881Z/summary.json)
+passes its declared analytic and convergence checks.
 
 **INTERPRETATION:** reading that invariant as balanced directional activity.
 **SPECULATIVE:** deriving the distribution from local progression, attaching

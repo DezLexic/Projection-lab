@@ -1,5 +1,6 @@
-"""Projection Lab: interfaces for small, independently testable experiments.
+"""Projection Lab: small, independently testable computational experiments.
 
-The numerical modules are scaffolds. Importing this package runs no experiments
-and creates no outputs. See experiments/01_null_sphere_mass for the first scope.
+Sphere sampling, directional moments, and invariant-mass calibration primitives
+are implemented for Experiment 01. Later-experiment interfaces remain stubs.
+Importing this package runs no experiments and creates no outputs.
 """

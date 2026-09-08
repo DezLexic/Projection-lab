@@ -12,10 +12,13 @@ time. This is an exploratory laboratory, not a claim to a new theory of everythi
 
 ## Current scope
 
-This repository contains documentation and Python stubs only. No experiment has
-been implemented or run, and no research results have been generated.
-**Experiment 01 is the next independent unit of work.** Its implementation should
-not require phase, Clifford algebra, spinors, gravity, or a neural network.
+**Experiment 01 implements the special-relativity calibration** with isotropic
+and smoothly biased spheres, an aligned point beam, and opposing point beams.
+It saves measurements, analytic comparisons, convergence checks, and figures.
+The [recorded calibration](results/01_null_sphere_mass/runs/20260908T064539_900881Z/summary.json)
+passes all declared checks. Experiments 02–06 remain stubs;
+phase, Clifford algebra, spinors, gravity, and neural networks are outside the
+implemented scope.
 
 ## Starting object and conventions
 
@@ -34,8 +37,8 @@ Q = (A, B) = (E/c, p)
 
 **ESTABLISHED:** This is the invariant mass of a collection of future-directed
 null four-momenta, using metric signature `(+---)`. This known mathematical
-equivalence is the calibration target; the repository has not yet verified it
-numerically.
+equivalence is the calibration target; Experiment 01 tests its numerical
+realization.
 
 **INTERPRETATION:** A rest state can be visualized as balanced directional
 contributions, retaining their structure even when their vector sum is zero.
@@ -57,7 +60,7 @@ by `+v` has momentum `+gamma*m*v`.
 
 | Experiment | Bounded question | Comparison / outcome sought |
 | --- | --- | --- |
-| [01 — Null Sphere Mass](experiments/01_null_sphere_mass/README.md) | Can directional sums reproduce invariant mass? | Special-relativity calibration: isotropic, aligned, opposing beams. |
+| [01 — Null Sphere Mass](experiments/01_null_sphere_mass/README.md) | Can directional sums reproduce invariant mass? | Implemented calibration: isotropic, aligned, opposing beams, and smooth anisotropy. |
 | [02 — Directional Boost](experiments/02_directional_boost/README.md) | How does the complete distribution transform? | Boost the underlying contributions and integrate; compare with the transformed four-vector. |
 | [03 — Angular Modes](experiments/03_angular_modes/README.md) | What survives beyond `A` and `B`? | Distinguish states with equal four-momentum using higher angular modes. |
 | [04 — Phase Winding](experiments/04_phase_winding/README.md) | Can balanced states retain phase or circulation structure? | Specify the phase domain and topology without assuming spin. |
@@ -69,7 +72,7 @@ once. Each experiment must state its own inputs, assumptions, comparison, and
 falsification criteria. Gravity-like behavior is a separate future branch in the
 [research map](notes/research_map.md).
 
-## Setup and stub execution
+## Setup and execution
 
 Use Python 3.12 or later. From the repository root:
 
@@ -86,20 +89,31 @@ python experiments/01_null_sphere_mass/experiment.py
 ```
 
 On Windows, activation is optional: use `.venv\Scripts\python.exe` in place of
-`python` for both commands. Each `experiment.py` currently prints a scaffold
-notice, performs no calculations, and writes no files. Shared numerical
-interfaces raise `NotImplementedError` until implemented.
+`python` for both commands. Experiment 01 uses deterministic Fibonacci sphere
+samples at `N = 100, 500, 2000, 10000`, a 41-value anisotropy sweep from `-0.95`
+to `+0.95`, and a 51-value opposing-beam sweep. Its default output is a new
+timestamped directory under `results/01_null_sphere_mass/runs/`, containing
+`summary.json`, `measurements.csv`, and `figures/`. Use `--output-dir PATH` to
+choose a destination; existing run artifacts are not overwritten. See the
+[experiment method and tolerances](experiments/01_null_sphere_mass/README.md)
+before interpreting results.
+
+Experiments 02–06 still print a scaffold notice, perform no calculations, and
+write no files. Shared interfaces needed only by those experiments remain
+explicit stubs.
 
 NumPy, SciPy, Matplotlib, and SymPy are the research dependencies. Pytest is in
 the `dev` extra. No machine-learning or automatic-differentiation frameworks are
-included. Once Experiment 01 gains meaningful analytic and numerical checks, run:
+included. Run the analytic, numerical, and experiment-output checks with:
 
 ```sh
 python -m pytest
 ```
 
-The current `tests/` directory is only a package placeholder; pytest will collect
-no tests and return exit code 5. This is not evidence that any physics passed.
+The experiment exits with status `0` when calibration passes, `1` when its
+checks leave calibration unresolved, or `2` for invalid command-line input.
+Passing tests checks the implementation; retained experiment outputs provide
+the measurements and provenance for a particular run.
 
 ## Repository organization
 
@@ -110,15 +124,15 @@ no tests and return exit code 5. This is not evidence that any physics passed.
 - `results/`: provenance, machine-readable summaries, and figures from actual runs.
 - `notes/`: [assumptions](notes/assumptions.md), [research map](notes/research_map.md),
   [glossary](notes/glossary.md), and [experiment template](notes/experiment_template.md).
-- `tests/`: future checks against analytic benchmarks and numerical convergence.
+- `tests/`: analytic benchmarks, numerical convergence, and output validation.
 
 ## Research and coding discipline
 
 Keep **ESTABLISHED**, **INTERPRETATION**, and **SPECULATIVE** claims distinct.
 Record whether a tested construction reproduces established physics, is
 mathematically equivalent to known physics, fails, requires extra assumptions,
-or produces unresolved structure. These are possible outcomes, not current
-findings. A failure of one version does not automatically decide every later
+or produces unresolved structure. Experiment 01 reproduces its established
+benchmarks within the declared targets. A failure of one version does not automatically decide every later
 question.
 
 Prefer explicit equations, small functions, readable numerical experiments, and
@@ -127,7 +141,7 @@ randomness is used. Set tolerances before judging agreement and check numerical
 convergence before calling a discrepancy a physical failure. Avoid premature
 abstractions, optimization, deep class hierarchies, and AI architecture code.
 
-Every implemented experiment should eventually save a machine-readable summary
-and plots under `results/<experiment>/`. See the [results discipline](results/README.md)
-for the proposed record. No placeholder measurements or fabricated plots belong
-in those directories.
+Experiment 01 saves a machine-readable summary and plots under its results
+directory. See the [results discipline](results/README.md) for provenance and
+interpretation requirements. No placeholder measurements or fabricated plots
+belong in those directories.
