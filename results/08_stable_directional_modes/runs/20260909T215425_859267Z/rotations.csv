@@ -1,0 +1,4 @@
+N,unaligned_L2,analytic_aligned_L2,raw_power_distance,normalized_aligned_L2,interpretation
+512,2.1806206709043496,0.0,0.15284292512865638,0.008809010931495033,Known analytic rotation; equal power alone is not a sufficient equivalence test.
+2048,2.1926773552122136,0.0,0.030892593187724467,0.0022050827031942772,Known analytic rotation; equal power alone is not a sufficient equivalence test.
+9800,2.195858414608774,0.0,0.006339030072345592,0.00046097333569977597,Known analytic rotation; equal power alone is not a sufficient equivalence test.
