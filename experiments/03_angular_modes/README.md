@@ -182,7 +182,9 @@ a physical particle distribution, or incompleteness of relativity.
 
 **Implemented and run: PASS.** Experiment 01 code and saved results are unchanged;
 the shared analysis module gained angular-analysis functions. Experiment 02 and
-Experiments 04–06 remain stubs.
+Experiments 05–07 remain stubs. Experiment 04 now reuses these exact constructors
+from `src/projection_lab/angular_states.py` for controlled interaction tests;
+Experiment 03's measured definitions and existing run artifacts are preserved.
 
 ## Notes
 

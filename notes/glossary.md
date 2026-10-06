@@ -43,10 +43,17 @@ solid-angle weight to it or identify it with a density sample.
 | Wigner rotation | ESTABLISHED | A spatial rotation associated with composing non-collinear Lorentz boosts, after specifying the boost/rotation decomposition. It is a benchmark for ordered transformations. |
 | Spinor | ESTABLISHED | An object transforming under a spin representation; for the candidate spin-half behavior, a `2pi` rotation changes the state sign and a `4pi` rotation restores it. State return and observable equivalence must be distinguished. |
 
-## Unsettled phase convention
+## Experiment 05 phase convention
 
-A possible extension is `psi(n_hat) = a(n_hat) exp(i chi(n_hat))`. The choice
-between `a = rho`, `|psi|^2 = rho`, or another rule is **undecided**. A future
-experiment must state how its amplitude produces momentum density, preserves
-nonnegativity where required, and connects to `A` and `B`. Writing a complex
-amplitude alone supplies neither that rule nor a spin interpretation.
+Experiment 05 fixes `psi(n_hat)=sqrt(rho(n_hat))*exp(i*chi(n_hat))`, so the
+earlier directional momentum density is `rho=|psi|²`. All states have unit
+continuum norm squared; finite-grid normalization errors are retained. Global
+phase is irrelevant to intrinsic gradient and overlap-magnitude diagnostics;
+interference with a fixed reference depends on relative phase.
+
+The mathematical current-like diagnostic is `j=rho*grad_S chi`, not a physical
+probability current. Winding is `integral_C dchi/(2*pi)` on an oriented loop
+avoiding zeros. The vortex field vanishes at both cores; its scalar phase is
+undefined there. Opposite charges have sum zero. `H=integral n cross j` tracks
+orientation relative to a declared axis, without establishing intrinsic parity
+chirality or a spin interpretation.

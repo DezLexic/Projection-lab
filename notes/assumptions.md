@@ -37,7 +37,7 @@ not automatically settle every broader intuition.
    constitutive law, or equations of motion.
 9. **SPECULATIVE:** spatial variation or propagation of temporal differences may
    eventually be investigated for gravity-like behavior. This is a separate
-   future branch, outside the six initial experiments.
+   future branch, outside the seven planned experiments.
 10. **PROJECT COMMITMENT:** these are intentional speculative assumptions. The
     purpose is to test explicit versions against benchmarks, rather than
     repeatedly replace their motivation with conventional interpretations.

@@ -173,4 +173,6 @@ relative mass error is 4.21e-7. All five aggregate calibration checks pass.
 - Isotropic mass error alone is a weak quadrature test because it is quadratic
   in the momentum residual; the explicit vector convergence check is essential.
 - Source hashes identify the implementation used even though the retained run
-  was generated from an uncommitted checkout. Experiments 02–06 remain stubs.
+  was generated from an uncommitted checkout. At that run, later experiments
+  remained stubs. The current sequence implements 03 and 04; 02 and 05–07
+  remain scaffolds.
