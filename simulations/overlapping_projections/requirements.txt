@@ -1,0 +1,2 @@
+# Shadow sandbox: research package supplies NumPy; PyVista supplies the viewer.
+pyvista>=0.46,<0.48
